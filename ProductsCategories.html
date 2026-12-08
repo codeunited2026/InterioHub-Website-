@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - Interio Hub</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Fraunces:wght@300;400;480;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --plum: #3e2c22;   /* dark background */
+  --blush: #f4d9d6;  /* light text / button */
+  --rose: #f4d9d6;   /* pink accent */
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font: 500 15px/1.6 'DM Sans', Arial, Helvetica, sans-serif; background: var(--cream); color: var(--text); }
+a { text-decoration: none; }
+
+/* ===== NAVBAR ===== */
+.site-header {
+  border-radius: 10px;
+  text-align: center;
+  background: #e8dccb;
+  color: #3e2c22;
+  padding-bottom: 0.2px;
+  margin: 15px 5px 0;
+  box-shadow: 5px 5px 4px #3e2c22;
+}
+.site-header nav { flex: 1; }
+
+.site-header .inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+.site-header a { color: inherit; text-decoration: none; text-align: center; }
+.site-header a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.site-header .logo {
+  font: 600 34px 'Times New Roman', Times, serif;
+  letter-spacing: .02em;
+  text-align: center;
+  padding-left: 12px;
+}
+
+.site-header ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  position: relative;
+  text-align: center;
+  justify-content: center;
+}
+
+/* every item that takes part in the effect */
+.site-header .fx { position: relative; z-index: 1; transition: opacity .5s, filter .5s; }
+.site-header.fx-on .fx:not(.is-active) { opacity: .35; filter: blur(1.5px); }
+.site-header.fx-on .search-bar { opacity: .35; }
+.site-header.search-on .fx { opacity: .35; filter: blur(1.5px); }
+
+/* weight shift */
+.site-header li a {
+  display: inline-grid;
+  padding: 8px 11px;
+  white-space: nowrap;
+  font: 300 17px Fraunces, serif;
+  transition: font-weight .5s, color .35s;
+}
+.site-header li a::after {
+  content: attr(data-t);
+  font-weight: 600;
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+}
+.site-header li.is-active > a,
+.site-header li > a:focus-visible {
+  font-weight: 480;
+  color: #e8dccb;
+}
+
+/* sliding pill */
+.site-header .pill {
+  position: absolute; top: 0; left: 0; width: 0; height: 0;
+  border-radius: 99px; background: #8a7059;
+  opacity: 0; z-index: 0; pointer-events: none;
+  transition: transform .4s cubic-bezier(.5,0,.2,1), width .4s cubic-bezier(.5,0,.2,1), height .4s, opacity .3s;
+}
+
+/* ===== SEARCH ===== */
+.search-bar {
+  display: flex; align-items: center;
+  background: #f5f2ee; border: 1.5px solid transparent; border-radius: 50px;
+  padding: 3px 5px 3px 16px; width: 210px; flex-shrink: 0;
+  transition: width .3s ease, border-color .3s ease, box-shadow .3s ease, opacity .5s;
+}
+.search-bar:focus-within { width: 250px; border-color: #c8a27a; box-shadow: 0 4px 14px rgba(200,162,122,.25); }
+.search-bar input { flex: 1 1 auto; min-width: 0; width: 100%; border: none; outline: none; background: transparent; font-size: 14px; color: #333; }
+.search-bar button {
+  border: none; background: #c8a27a; color: #fff; width: 34px; height: 34px; min-width: 34px; flex: 0 0 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.search-bar button:hover { background: #b38b63; transform: scale(1.08); }
+
+/* ===== SEARCH + SIGN IN + CART GROUP ===== */
+.header-actions { display: flex; align-items: center; justify-content: flex-end; flex-direction: row; gap: 8px; flex-shrink: 0; padding-right: 12px; }
+
+#signin-logo, #cart { width: 44px; height: 44px; border-radius: 50%; }
+#signin-logo a, #cart a {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; transition: color .35s, transform .35s;
+}
+#signin-logo i { font-weight: 400; }
+#signin-logo.is-active i { font-weight: 900; }
+#signin-logo.is-active a, #cart.is-active a,
+#signin-logo a:focus-visible, #cart a:focus-visible { color: #e8dccb; transform: scale(1.1); }
+
+/* ===== DROPDOWN ===== */
+.site-header .has-dropdown { position: relative; }
+/* dropdown baqi nav items ke upar aaye (warna peeche wale blurred items nazar aate hain) */
+.site-header li.has-dropdown { z-index: 20; }
+
+.site-header .dropdown-menu {
+  position: absolute; top: 100%; left: 50%;
+  transform: translate(-50%, 10px);
+  width: 240px; margin-top: 0;
+  display: flex; flex-direction: column; flex-wrap: nowrap;
+  justify-content: flex-start; gap: 0;
+  padding: 8px 0;
+  background: #e8dccb; border-radius: 0 0 10px 10px;
+  border: 1px solid rgba(62,44,34,.15); border-top: 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,.35);
+  opacity: 0; visibility: hidden;
+  transition: opacity .25s, transform .25s, visibility .25s;
+  z-index: 1000;
+}
+.site-header .has-dropdown:hover .dropdown-menu,
+.site-header .has-dropdown:focus-within .dropdown-menu {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0);
+}
+.site-header .dropdown-menu li { width: 100%; text-align: left; }
+.site-header .dropdown-menu li a {
+  display: block; padding: 11px 22px; white-space: nowrap; text-align: left;
+  font: 400 16px Fraunces, serif; color: #3e2c22;
+}
+.site-header .dropdown-menu li a::after { display: none; }
+.site-header .dropdown-menu li a:hover { background: #8a7059; color: #e8dccb; }
+
+/* ===== PAGE HEADING ===== */
+.page-heading { text-align: center; padding: 38px 20px 25px; }
+.page-heading h1 { color: var(--brown); font-size: 34px; margin-bottom: 8px; }
+.page-heading h1 span { color: var(--light-brown); }
+.page-heading p { color: #666; }
+#backBtn {
+  display: none; margin-top: 14px; padding: 8px 20px; border: 0; border-radius: 25px;
+  background: var(--brown); color: var(--white); cursor: pointer; font-size: 14px;
+}
+#backBtn:hover { background: var(--light-brown); }
+
+/* ===== GRID ===== */
+.collection {
+  max-width: 1400px; margin: 0 auto 55px; padding: 0 4%;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px;
+}
+.product {
+  min-width: 0; height: 100%; box-sizing: border-box; display: flex; flex-direction: column;
+  background: var(--white); border: 1px solid #eadbd4; border-radius: 12px;
+  padding: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(75,53,40,.10);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.product:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(75,53,40,.16); }
+.product img { display: block; width: 100%; height: 190px; object-fit: cover; background: #eee; border-radius: 8px; }
+.product h3 { font-size: 17px; font-weight: 600; color: var(--brown); margin: 12px 2px 6px; }
+.product p { font-size: 13px; line-height: 1.6; color: #666; margin: 0 2px 5px; }
+a.product { color: inherit; display: block; cursor: pointer; }
+
+
+/* ===== ADD TO CART BUTTON (same style on every product) ===== */
+.add-cart-btn {
+  width: 100%; min-height: 44px; height: 44px; flex: 0 0 44px; margin-top: auto; padding: 11px 14px; box-sizing: border-box; border: 0; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap;
+  background: linear-gradient(135deg, #3b1e2d, #704052); color: #fff;
+  font: 600 14px 'DM Sans', Arial, sans-serif; letter-spacing: .2px; cursor: pointer;
+  box-shadow: 0 4px 10px rgba(59,30,45,.16); transition: .25s ease;
+}
+.add-cart-btn:hover { background: linear-gradient(135deg, #8a5366, #b87986); transform: translateY(-2px); box-shadow: 0 7px 14px rgba(59,30,45,.22); }
+.add-cart-btn:active { transform: scale(.98); }
+#cart { position: relative; }
+#cartCount { position: absolute; top: -3px; right: -3px; min-width: 19px; height: 19px; padding: 0 5px;
+  border-radius: 20px; display: flex; align-items: center; justify-content: center;
+  background: #b64f69; color: #fff; font: 700 11px Arial, sans-serif; border: 2px solid #e8dccb; }
+
+.hidden { display: none !important; }
+
+/* ===== FOOTER ===== */
+body {
+      margin: 0;
+      font: 400 16px/1.6 'DM Sans', system-ui, sans-serif;
+      color: var(--plum);
+      background: #fff
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .logo {
+      font: 400 38px Fraunces, serif;
+      letter-spacing: .04em
+    }
+
+    /* ===== Footer ===== */
+    .edge {
+      border: 0;
+      height: 3px;
+      margin: 0;
+      background: var(--plum)
+    }
+
+    .site-footer {
+      background: var(--plum);
+      color: var(--blush);
+      padding: 56px 24px 28px
+    }
+
+    .site-footer .wrap {
+      max-width: 1100px;
+      margin: auto
+    }
+
+    /* wavy underline on hover */
+    .wave-link {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 7px
+    }
+
+    .wave-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 8px;
+      width: 0;
+      transition: width .45s;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4Q6 0 12 4T24 4' fill='none' stroke='%23f4d9d6' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x
+    }
+
+    .wave-link:hover::after,
+    .wave-link:focus-visible::after {
+      width: 100%
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 40px;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 44px;
+      border-bottom: 1px solid #f4d9d633
+    }
+
+    .cta h2 {
+      margin: 0;
+      max-width: 620px;
+      font: 400 clamp(28px, 4.5vw, 44px)/1.15 Fraunces, serif
+    }
+
+    .cta h2 em {
+      color: var(--rose)
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--blush);
+      color: var(--plum);
+      padding: 14px 26px;
+      border-radius: 99px;
+      font-weight: 500;
+      transition: .3s
+    }
+
+    .btn:hover {
+      background: var(--rose);
+      transform: translateY(-2px)
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 36px;
+      padding: 44px 0
+    }
+
+    .cols h3 {
+      margin: 0 0 14px;
+      font: 400 20px Fraunces, serif;
+      color: var(--rose)
+    }
+
+    .cols p {
+      margin: 0;
+      max-width: 300px;
+      opacity: .85
+    }
+
+    .cols li {
+      margin-bottom: 8px
+    }
+
+    .news form {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px
+    }
+
+    .news input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 16px;
+      border-radius: 99px;
+      border: 1px solid #f4d9d655;
+      background: transparent;
+      color: var(--blush);
+      font: inherit
+    }
+
+    .news input::placeholder {
+      color: #f4d9d699
+    }
+
+    .news input:focus {
+      outline: 2px solid var(--rose);
+      outline-offset: 2px
+    }
+
+    .news button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 99px;
+      background: var(--rose);
+      color: var(--plum);
+      font: 500 15px 'DM Sans', sans-serif;
+      cursor: pointer
+    }
+
+    .bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      justify-content: space-between;
+      padding-top: 22px;
+      border-top: 1px solid #f4d9d633;
+      font-size: 14px;
+      opacity: .8
+    }
+
+    .bottom ul {
+      display: flex;
+      gap: 20px
+    }
+
+/* ===== WHATSAPP ===== */
+.whatsapp-float {
+  position: fixed; bottom: 24px; right: 24px; width: 60px; height: 60px;
+  background-color: #25D366; color: #fff; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25); z-index: 1000;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.whatsapp-float:hover { background-color: #1ebe57; transform: scale(1.08); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1000px) { .collection { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) {
+  .site-header .inner { flex-wrap: wrap; justify-content: center; padding: 10px 0; }
+  .site-header ul { flex-wrap: wrap; justify-content: center; }
+}
+@media (max-width: 768px) {
+  .site-header ul { gap: 15px; }
+  .cta { flex-direction: column; align-items: flex-start; }
+  .bottom { flex-direction: column; }
+}
+@media (max-width: 500px) { .collection { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="site-header">
+  <div class="inner">
+
+    <a class="logo" href="Home.html">Interio Hub</a>
+
+    <nav aria-label="Main">
+      <ul id="nav">
+        <li><a href="./Home.html" data-t="Home">Home</a></li>
+
+        <li class="has-dropdown">
+          <a href="#all" data-cat="all" data-t="Products">Products</a>
+          <ul class="dropdown-menu">
+            <li><a href="#cafe" data-cat="cafe">Cafe &amp; Restaurant</a></li>
+            <li><a href="#commercial" data-cat="commercial">Commercial &amp; Display</a></li>
+            <li><a href="#custom" data-cat="custom">Custom Furniture</a></li>
+            <li><a href="#home" data-cat="home">Home</a></li>
+            <li><a href="#kitchen" data-cat="kitchen">Kitchen</a></li>
+            <li><a href="#office" data-cat="office">Office</a></li>
+            <li><a href="#school" data-cat="school">School</a></li>
+          </ul>
+        </li>
+
+        <li><a href="../Qasim Shafiq/Services Page/services.html" data-t="Services">Services</a></li>
+        <li><a href="../Qasim Shafiq/Project Page/OurProject.html" data-t="Projects">Projects</a></li>
+        <li><a href="./Aboutus.html" data-t="About Us">About Us</a></li>
+        <li><a href="./contact.html" data-t="Contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <form class="search-bar" onsubmit="return false;">
+        <input type="text" placeholder="Search designs..." aria-label="Search">
+        <button type="submit" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <div id="signin-logo">
+        <a href="../Rania Farooq/furniture images/signup.html" aria-label="Sign in"><i class="fa-regular fa-user"></i></a>
+      </div>
+
+      <div id="cart">
+        <a href="#" aria-label="Cart" id="cartLink"><i class="fa-solid fa-cart-shopping"></i><span id="cartCount">0</span></a>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<main>
+  <section class="page-heading">
+    <h1 id="pageTitle">Our <span>Products</span></h1>
+    <p id="pageDesc">Explore our furniture and interior design collection.</p>
+    <button id="backBtn" onclick="showCategory('all')"><i class="fa-solid fa-arrow-left"></i> All Categories</button>
+  </section>
+
+  <!-- ===== CATEGORY CARDS (main view) ===== -->
+  <section class="collection" id="categoryList" aria-label="Product categories">
+    <a class="product" href="#cafe" data-cat="cafe">
+      <img src="../Rania Farooq/furniture images/cafe and restraurant/WhatsApp Image 2026-11-06 at 11.05.42 PM (3).jpeg" alt="Cafe and Restaurant">
+      <h3>Cafe &amp; Restaurant</h3>
+      <p>Stylish furniture for cafes and restaurants.</p>
+    </a>
+    <a class="product" href="#commercial" data-cat="commercial">
+      <img src="../Rania Farooq/furniture images/commercial and display/WhatsApp Image 2026-11-06 at 11.07.07 PM.jpeg" alt="Commercial and Display">
+      <h3>Commercial &amp; Display</h3>
+      <p>Display and decor pieces for shops and showrooms.</p>
+    </a>
+    <a class="product" href="#custom" data-cat="custom">
+      <img src="../Rania Farooq/furniture images/custom/WhatsApp Image 2026-11-06 at 11.18.57 PM (1).jpeg" alt="Custom Furniture">
+      <h3>Custom Furniture</h3>
+      <p>Made-to-order furniture designed around you.</p>
+    </a>
+    <a class="product" href="#home" data-cat="home">
+      <img src="../Rania Farooq/furniture images/home/WhatsApp Image 2026-11-06 at 11.00.02 PM (1).jpeg" alt="Home">
+      <h3>Home</h3>
+      <p>Comfortable and elegant ideas for your home.</p>
+    </a>
+    <a class="product" href="#kitchen" data-cat="kitchen">
+      <img src="../Rania Farooq/furniture images/kitchen/WhatsApp Image 2026-11-06 at 10.57.40 PM.jpeg" alt="Kitchen">
+      <h3>Kitchen</h3>
+      <p>Modern and functional kitchen designs.</p>
+    </a>
+    <a class="product" href="#office" data-cat="office">
+      <img src="../Rania Farooq/furniture images/office/WhatsApp Image 2026-11-06 at 10.58.27 PM (1).jpeg" alt="Office">
+      <h3>Office</h3>
+      <p>Productive and professional workspaces.</p>
+    </a>
+    <a class="product" href="#school" data-cat="school">
+      <img src="../Rania Farooq/furniture images/school/WhatsApp Image 2026-11-06 at 11.14.45 PM.jpeg" alt="School">
+      <h3>School</h3>
+      <p>Durable furniture for classrooms and students.</p>
+    </a>
+  </section>
+
+  <!-- ===== ALL PRODUCTS (category ke hisaab se show/hide) ===== -->
+  <section class="collection hidden" id="productList" aria-label="Product collection">
+
+    <!-- CAFE -->
+    <div class="product" data-category="cafe"><img src="../Rania Farooq/furniture images/cafe and restraurant/WhatsApp Image 2026-11-06 at 11.05.42 PM (1).jpeg" alt="Outdoor Cafe Dining Set"><h3>Outdoor Cafe Dining Set</h3><p>A durable outdoor table and chair set arranged for relaxed dining in a garden or open-air cafe.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="cafe"><img src="../Rania Farooq/furniture images/cafe and restraurant/WhatsApp Image 2026-11-06 at 11.05.42 PM (2).jpeg" alt="Upholstered Cafe Booth Seat"><h3>Upholstered Cafe Booth Seat</h3><p>A comfortable upholstered booth seat that adds a cosy, space-saving seating option to a cafe.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="cafe"><img src="../Rania Farooq/furniture images/cafe and restraurant/WhatsApp Image 2026-11-06 at 11.05.42 PM (3).jpeg" alt="Modern Cafe Bar Counter"><h3>Modern Cafe Bar Counter</h3><p>A contemporary cafe counter and bar seating arrangement designed for serving guests in style.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="cafe"><img src="../Rania Farooq/furniture images/cafe and restraurant/WhatsApp Image 2026-11-06 at 11.05.42 PM.jpeg" alt="Restaurant Dining Area"><h3>Restaurant Dining Area</h3><p>A welcoming restaurant dining setup with coordinated tables and chairs for comfortable guest seating.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="cafe"><img src="../Rania Farooq/furniture images/cafe and restraurant/WhatsApp Image 2026-11-06 at 11.05.43 PM (1).jpeg" alt="Contemporary Cafe Seating"><h3>Contemporary Cafe Seating</h3><p>A warm cafe interior with practical dining tables and seating for everyday customer use.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="cafe"><img src="../Rania Farooq/furniture images/cafe and restraurant/WhatsApp Image 2026-11-06 at 11.05.43 PM (2).jpeg" alt="Round Cafe Table Set"><h3>Round Cafe Table Set</h3><p>A compact round table with matching chairs, ideal for casual coffee breaks and small dining spaces.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="cafe"><img src="../Rania Farooq/furniture images/cafe and restraurant/WhatsApp Image 2026-11-06 at 11.05.43 PM (3).jpeg" alt="Outdoor Patio Dining Set"><h3>Outdoor Patio Dining Set</h3><p>An inviting patio furniture arrangement with tables and chairs for outdoor restaurant seating.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="cafe"><img src="../Rania Farooq/furniture images/cafe and restraurant/WhatsApp Image 2026-11-06 at 11.05.43 PM.jpeg" alt="Scandinavian Cafe Furniture"><h3>Scandinavian Cafe Furniture</h3><p>Light-toned wooden tables and chairs create a clean, relaxed look for a modern cafe.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+
+    <!-- COMMERCIAL -->
+    <div class="product" data-category="commercial"><img src="../Rania Farooq/furniture images/commercial and display/WhatsApp Image 2026-11-06 at 11.07.07 PM.jpeg" alt="Luxury Retail Showroom"><h3>Luxury Retail Showroom</h3><p>A refined showroom interior with carefully arranged furniture, lighting and display areas.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="commercial"><img src="../Rania Farooq/furniture images/commercial and display/WhatsApp Image 2026-11-06 at 11.07.08 PM (1).jpeg" alt="Jewellery Display Counter"><h3>Jewellery Display Counter</h3><p>A glass-front display counter designed to present jewellery and small products clearly.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="commercial"><img src="../Rania Farooq/furniture images/commercial and display/WhatsApp Image 2026-11-06 at 11.07.08 PM (2).jpeg" alt="Bar Stool Display Stand"><h3>Bar Stool Display Stand</h3><p>A retail display arrangement showcasing a range of stools and seating designs.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="commercial"><img src="../Rania Farooq/furniture images/commercial and display/WhatsApp Image 2026-11-06 at 11.07.08 PM.jpeg" alt="Modern Retail Checkout Counter"><h3>Modern Retail Checkout Counter</h3><p>A sleek curved counter that creates a clean and professional focal point for a retail space.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="commercial"><img src="../Rania Farooq/furniture images/commercial and display/WhatsApp Image 2026-11-06 at 11.07.09 PM (1).jpeg" alt="Wall-Mounted Display Shelving"><h3>Wall-Mounted Display Shelving</h3><p>Dark wall shelving provides organised display space for products and decorative pieces.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="commercial"><img src="../Rania Farooq/furniture images/commercial and display/WhatsApp Image 2026-11-06 at 11.07.09 PM (2).jpeg" alt="Built-In Retail Display Unit"><h3>Built-In Retail Display Unit</h3><p>A fitted display unit with open shelving to keep merchandise arranged and easy to view.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="commercial"><img src="../Rania Farooq/furniture images/commercial and display/WhatsApp Image 2026-11-06 at 11.07.09 PM.jpeg" alt="Boutique Showroom Interior"><h3>Boutique Showroom Interior</h3><p>A bright boutique layout with fitted shelving and display areas for a neat shopping experience.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="commercial"><img src="../Rania Farooq/furniture images/commercial and display/WhatsApp Image 2026-11-06 at 11.07.10 PM.jpeg" alt="Clothing Display Rack"><h3>Clothing Display Rack</h3><p>A practical clothing rack that keeps garments organised and visible in a shop or showroom.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+
+
+    <!-- CUSTOM -->
+    <div class="product" data-category="custom"><img src="../Rania Farooq/furniture images/custom/WhatsApp Image 2026-11-06 at 11.18.57 PM (1).jpeg" alt="Custom Bedroom Furniture Set"><h3>Custom Bedroom Furniture Set</h3><p>A coordinated bedroom furniture design combining a comfortable bed with matching storage pieces.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="custom"><img src="../Rania Farooq/furniture images/custom/WhatsApp Image 2026-11-06 at 11.18.57 PM.jpeg" alt="Custom Living Room Seating"><h3>Custom Living Room Seating</h3><p>A tailored living room arrangement with comfortable seating and coordinated furniture.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="custom"><img src="../Rania Farooq/furniture images/custom/WhatsApp Image 2026-11-06 at 11.18.58 PM (1).jpeg" alt="Sculptural Side Table"><h3>Sculptural Side Table</h3><p>A distinctive round side table with a sculptural base, suited to a modern living space.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="custom"><img src="../Rania Farooq/furniture images/custom/WhatsApp Image 2026-11-06 at 11.18.58 PM (2).jpeg" alt="Designer Console Table"><h3>Designer Console Table</h3><p>A slim console table that adds a decorative surface for displaying accessories and everyday essentials.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="custom"><img src="../Rania Farooq/furniture images/custom/WhatsApp Image 2026-11-06 at 11.18.58 PM.jpeg" alt="Upholstered Ottoman Coffee Table"><h3>Upholstered Ottoman Coffee Table</h3><p>A soft upholstered ottoman-style coffee table that brings comfort and function to a seating area.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="custom"><img src="../Rania Farooq/furniture images/custom/WhatsApp Image 2026-11-06 at 11.18.59 PM (1).jpeg" alt="Wooden Entryway Console"><h3>Wooden Entryway Console</h3><p>A refined wooden console table designed to complement an entrance or hallway.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="custom"><img src="../Rania Farooq/furniture images/custom/WhatsApp Image 2026-11-06 at 11.18.59 PM (2).jpeg" alt="Custom Dressing Table"><h3>Custom Dressing Table</h3><p>A personalised dressing table with a mirror and seating, designed for a stylish bedroom corner.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="custom"><img src="../Rania Farooq/furniture images/custom/WhatsApp Image 2026-11-06 at 11.18.59 PM (3).jpeg" alt="Tailored Living Room Seating"><h3>Tailored Living Room Seating</h3><p>A coordinated seating arrangement created to give a living room a comfortable, finished look.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+
+    <!-- HOME -->
+    <div class="product" data-category="home"><img src="../Rania Farooq/furniture images/home/WhatsApp Image 2026-11-06 at 11.00.02 PM (1).jpeg" alt="Wooden Bedroom Furniture Set"><h3>Wooden Bedroom Furniture Set</h3><p>A warm bedroom arrangement featuring wooden furniture and coordinated storage for a restful space.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="home"><img src="../Rania Farooq/furniture images/home/WhatsApp Image 2026-11-06 at 11.00.02 PM (2).jpeg" alt="Contemporary Living Room Seating"><h3>Contemporary Living Room Seating</h3><p>A comfortable living room setup with coordinated seating and a relaxed modern feel.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="home"><img src="../Rania Farooq/furniture images/home/WhatsApp Image 2026-11-06 at 11.00.02 PM.jpeg" alt="Sculptural Accent Table"><h3>Sculptural Accent Table</h3><p>A rounded accent table with a sculptural form that works as a stylish feature in a home interior.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="home"><img src="../Rania Farooq/furniture images/home/WhatsApp Image 2026-11-06 at 11.00.03 PM (2).jpeg" alt="Decorative Entryway Console"><h3>Decorative Entryway Console</h3><p>A console table styled with decorative accents to create an inviting entrance or hallway.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="home"><img src="../Rania Farooq/furniture images/home/WhatsApp Image 2026-11-06 at 11.00.03 PM (2).jpeg" alt="Decorative Entryway Console"><h3>Decorative Entryway Console</h3><p>A console table styled with decorative accents to create an inviting entrance or hallway.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="home"><img src="../Rania Farooq/furniture images/home/WhatsApp Image 2026-11-06 at 11.00.03 PM.jpeg" alt="Modern Console Table"><h3>Modern Console Table</h3><p>A clean-lined console table that provides a practical surface for lamps, décor and everyday items.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="home"><img src="../Rania Farooq/furniture images/home/WhatsApp Image 2026-11-06 at 11.00.04 PM (1).jpeg" alt="Bedroom Vanity Table"><h3>Bedroom Vanity Table</h3><p>A bedroom vanity with a round mirror and comfortable chair, designed for a neat personal dressing area.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="home"><img src="../Rania Farooq/furniture images/home/WhatsApp Image 2026-11-06 at 11.00.04 PM (2).jpeg" alt="Luxury Living Room Interior"><h3>Luxury Living Room Interior</h3><p>A spacious living room design with coordinated furniture and elegant finishes for a welcoming home.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+
+    <!-- KITCHEN -->
+    <div class="product" data-category="kitchen"><img src="../Rania Farooq/furniture images/kitchen/WhatsApp Image 2026-11-06 at 10.57.40 PM.jpeg" alt="Modern Kitchen Cabinetry"><h3>Modern Kitchen Cabinetry</h3><p>A streamlined kitchen with fitted cabinets and integrated appliances for an organised cooking space.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="kitchen"><img src="../Rania Farooq/furniture images/kitchen/WhatsApp Image 2026-11-06 at 10.57.41 PM (1).jpeg" alt="Kitchen Pantry Storage"><h3>Kitchen Pantry Storage</h3><p>A compact pantry arrangement with open shelves to keep kitchen essentials neatly organised.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="kitchen"><img src="../Rania Farooq/furniture images/kitchen/WhatsApp Image 2026-11-06 at 10.57.41 PM (2).jpeg" alt="Sage Green Kitchen Design"><h3>Sage Green Kitchen Design</h3><p>A fresh kitchen interior with muted green cabinetry and a clean, contemporary finish.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="kitchen"><img src="../Rania Farooq/furniture images/kitchen/WhatsApp Image 2026-11-06 at 10.57.41 PM (3).jpeg" alt="Bright Classic Kitchen"><h3>Bright Classic Kitchen</h3><p>A bright kitchen layout with generous work surfaces and a light, timeless look.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="kitchen"><img src="../Rania Farooq/furniture images/kitchen/WhatsApp Image 2026-11-06 at 10.57.41 PM.jpeg" alt="Warm Wood Kitchen Cabinets"><h3>Warm Wood Kitchen Cabinets</h3><p>Warm-toned cabinetry and practical storage give this kitchen a welcoming, natural appearance.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="kitchen"><img src="../Rania Farooq/furniture images/kitchen/WhatsApp Image 2026-11-06 at 10.57.42 PM (1).jpeg" alt="Contemporary Kitchen Island"><h3>Contemporary Kitchen Island</h3><p>A modern kitchen layout with a central island that adds useful preparation and serving space.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="kitchen"><img src="../Rania Farooq/furniture images/kitchen/WhatsApp Image 2026-11-06 at 10.57.42 PM.jpeg" alt="Dark Modern Kitchen"><h3>Dark Modern Kitchen</h3><p>A bold kitchen design with dark cabinetry and a coordinated contemporary finish.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="kitchen"><img src="../Rania Farooq/furniture images/kitchen/WhatsApp Image 2026-11-06 at 10.57.47 PM" alt="Modern Kitchen Interior"><h3>Modern Kitchen Interior</h3><p>A contemporary kitchen concept planned to balance practical storage, work surfaces and everyday use.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <!-- OFFICE -->
+    <div class="product" data-category="office"><img src="../Rania Farooq/furniture images/office/WhatsApp Image 2026-11-06 at 10.58.27 PM (1).jpeg" alt="Minimal White Office Desk"><h3>Minimal White Office Desk</h3><p>A clean white office desk design that creates a bright and organised individual workspace.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="office"><img src="../Rania Farooq/furniture images/office/WhatsApp Image 2026-11-06 at 10.58.27 PM.jpeg" alt="Executive Wooden Office Desk"><h3>Executive Wooden Office Desk</h3><p>A substantial wooden executive desk with a professional finish for a manager&#x27;s office.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="office"><img src="../Rania Farooq/furniture images/office/WhatsApp Image 2026-11-06 at 10.58.28 PM (1).jpeg" alt="Modern Office Workstation"><h3>Modern Office Workstation</h3><p>A practical office workstation arranged to support focused work and keep essentials within reach.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="office"><img src="../Rania Farooq/furniture images/office/WhatsApp Image 2026-11-06 at 10.58.28 PM (2).jpeg" alt="White Office Storage Desk"><h3>White Office Storage Desk</h3><p>A white desk with integrated storage that helps maintain a tidy and functional workspace.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="office"><img src="../Rania Farooq/furniture images/office/WhatsApp Image 2026-11-06 at 10.58.28 PM (3).jpeg" alt="Office Desk with Guest Seating"><h3>Office Desk with Guest Seating</h3><p>A professional office desk arranged with guest chairs for meetings and client conversations.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="office"><img src="../Rania Farooq/furniture images/office/WhatsApp Image 2026-11-06 at 10.58.28 PM (4).jpeg" alt="Black Executive Office Desk"><h3>Black Executive Office Desk</h3><p>A dark executive desk with a modern finish, suited to a polished professional office.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="office"><img src="../Rania Farooq/furniture images/office/WhatsApp Image 2026-11-06 at 10.58.28 PM.jpeg" alt="Contemporary Office Desk"><h3>Contemporary Office Desk</h3><p>A simple contemporary desk setup designed for comfortable day-to-day office work.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="office"><img src="../Rania Farooq/furniture images/office/WhatsApp Image 2026-11-06 at 10.58.29 PM (1).jpeg" alt="Office Desk with Built-In Shelving"><h3>Office Desk with Built-In Shelving</h3><p>A coordinated desk and shelving arrangement that combines workspace and convenient storage.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+
+    <!-- SCHOOL -->
+    <div class="product" data-category="school"><img src="../Rania Farooq/furniture images/school/WhatsApp Image 2026-11-06 at 11.14.45 PM.jpeg" alt="Colourful Classroom Chairs"><h3>Colourful Classroom Chairs</h3><p>Bright, child-friendly classroom chairs that bring colour to a learning environment.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="school"><img src="../Rania Farooq/furniture images/school/WhatsApp Image 2026-11-06 at 11.14.46 PM (1).jpeg" alt="Student Desk and Chair Set"><h3>Student Desk and Chair Set</h3><p>A student desk and matching chair designed to provide a practical individual study space.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="school"><img src="../Rania Farooq/furniture images/school/WhatsApp Image 2026-11-06 at 11.14.46 PM (2).jpeg" alt="Collaborative Classroom Workstations"><h3>Collaborative Classroom Workstations</h3><p>A shared workstation layout that gives students organised spaces for group or individual tasks.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="school"><img src="../Rania Farooq/furniture images/school/WhatsApp Image 2026-11-06 at 11.14.46 PM.jpeg" alt="Student Chair with Writing Tablet"><h3>Student Chair with Writing Tablet</h3><p>A classroom chair with an attached writing tablet for convenient note-taking and lessons.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="school"><img src="../Rania Farooq/furniture images/school/WhatsApp Image 2026-11-06 at 11.14.47 PM (1).jpeg" alt="Wooden Student Desk"><h3>Wooden Student Desk</h3><p>A sturdy wooden student desk with a simple design for everyday classroom use.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="school"><img src="../Rania Farooq/furniture images/school/WhatsApp Image 2026-11-06 at 11.14.47 PM (2).jpeg" alt="Classroom Desk and Chair Rows"><h3>Classroom Desk and Chair Rows</h3><p>Rows of coordinated desks and chairs create an orderly setup for classroom learning.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="school"><img src="../Rania Farooq/furniture images/school/WhatsApp Image 2026-11-06 at 11.14.47 PM.jpeg" alt="Teacher Office Desk"><h3>Teacher Office Desk</h3><p>A professional desk arrangement suitable for a teacher&#x27;s room or school administration office.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+    <div class="product" data-category="school"><img src="../Rania Farooq/furniture images/school/WhatsApp Image 2026-11-06 at 11.14.48 PM (2).jpeg" alt="Classroom Study Cubicles"><h3>Classroom Study Cubicles</h3><p>Individual study cubicles provide students with defined spaces for focused learning.</p><button type="button" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button></div>
+  </section>
+</main>
+
+<hr class="edge">
+
+<!-- ===== FOOTER ===== -->
+<hr class="edge">
+  <footer class="site-footer">
+    <div class="wrap">
+
+      <div class="cta">
+        <h2>Let’s design a room you’ll love <em>coming home to.</em></h2>
+        <a class="btn" href="#">Book a visit</a>
+      </div>
+
+      <div class="cols">
+        <div>
+          <a class="logo" href="#" style="font-size:30px">Interio Hub</a>
+          <p style="margin-top:12px">Interior design for homes, offices and shops. We plan, style and build spaces that
+            feel like you.</p>
+        </div>
+        <nav aria-label="Explore">
+          <h3>Explore</h3>
+          <ul>
+            <li><a class="wave-link" href="#">Projects</a></li>
+            <li><a class="wave-link" href="#">Services</a></li>
+            <li><a class="wave-link" href="#">Products</a></li>
+            <li><a class="wave-link" href="#">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Explore">
+          <h3>Help and Support</h3>
+          <ul>
+            <li><a class="wave-link" href="#">Installment Plan</a></li>
+            <li><a class="wave-link" href="#">Privacy Policy</a></li>
+            <li><a class="wave-link" href="#">Delivery Charges</a></li>
+            <li><a class="wave-link" href="#">Terms & Conditions </a></li>
+            <li><a class="wave-link" href="#">Terms of Services </a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3>Visit or call</h3>
+          <ul>
+            <li>Your studio address here</li>
+            <li><a class="wave-link" href="mailto:hello@yourdomain.com">hello@yourdomain.com</a></li>
+            <li><a class="wave-link" href="tel:+920000000000">+92 000 0000000</a></li>
+            <li>Mon to Sat, 10am to 7pm</li>
+          </ul>
+        </div>
+        <div class="news">
+          <h3>Ideas in your inbox</h3>
+          <p>One short email a month with fresh room ideas.</p>
+          <form onsubmit="event.preventDefault()">
+            <input type="email" placeholder="Your email" aria-label="Email address" required>
+            <button type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <span>© 2026 Interio Hub. All rights reserved.</span>
+        <ul>
+          <li><a class="wave-link" href="#">Instagram</a></li>
+          <li><a class="wave-link" href="#">Linkedin</a></li>
+          <li><a class="wave-link" href="#">Facebook</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </footer>
+
+<!-- WhatsApp -->
+<a href="https://wa.me" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
+    <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.353.615 4.651 1.783 6.678L2.667 29.333l6.819-1.788a13.28 13.28 0 0 0 6.518 1.708h.006c7.363 0 13.337-5.973 13.337-13.337 0-3.563-1.388-6.913-3.908-9.433a13.253 13.253 0 0 0-9.435-3.816zm0 24.334h-.005a11.06 11.06 0 0 1-5.637-1.544l-.404-.24-4.189 1.099 1.118-4.084-.263-.419a11.045 11.045 0 0 1-1.693-5.897c0-6.113 4.974-11.087 11.091-11.087 2.962 0 5.746 1.154 7.839 3.249a11.015 11.015 0 0 1 3.245 7.842c0 6.114-4.974 11.081-11.082 11.081zm6.082-8.303c-.333-.167-1.972-.973-2.278-1.084-.305-.111-.528-.167-.75.167-.222.333-.861 1.084-1.055 1.306-.195.222-.389.25-.722.083-.333-.167-1.407-.519-2.681-1.655-.991-.884-1.66-1.976-1.855-2.309-.194-.333-.021-.513.146-.679.15-.149.333-.389.5-.583.167-.195.222-.333.333-.556.111-.222.056-.417-.028-.583-.083-.167-.75-1.806-1.028-2.473-.271-.65-.546-.562-.75-.572l-.639-.011c-.222 0-.583.083-.889.417-.305.333-1.167 1.139-1.167 2.778s1.195 3.223 1.361 3.445c.167.222 2.351 3.59 5.696 5.034.796.344 1.417.549 1.901.703.799.254 1.526.218 2.101.132.641-.096 1.972-.806 2.25-1.584.278-.778.278-1.445.195-1.584-.083-.139-.306-.222-.639-.389z"/>
+  </svg>
+</a>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // =====================================
+    // 1. CATEGORIES
+    // =====================================
+
+    var categories = {
+        cafe: {
+            title: "Cafe & Restaurant",
+            desc: "Stylish furniture for cafes and restaurants."
+        },
+        commercial: {
+            title: "Commercial & Display",
+            desc: "Display and decor pieces for shops and showrooms."
+        },
+        custom: {
+            title: "Custom Furniture",
+            desc: "Made-to-order furniture designed around you."
+        },
+        home: {
+            title: "Home",
+            desc: "Comfortable and elegant ideas for your home."
+        },
+        kitchen: {
+            title: "Kitchen",
+            desc: "Modern and functional kitchen designs."
+        },
+        office: {
+            title: "Office",
+            desc: "Productive and professional workspaces."
+        },
+        school: {
+            title: "School",
+            desc: "Durable furniture for classrooms and students."
+        }
+    };
+
+
+    // =====================================
+    // 2. HTML ELEMENTS
+    // =====================================
+
+    var categoryList = document.getElementById("categoryList");
+    var productList = document.getElementById("productList");
+    var pageTitle = document.getElementById("pageTitle");
+    var pageDesc = document.getElementById("pageDesc");
+    var backBtn = document.getElementById("backBtn");
+
+    var products = productList
+        ? productList.querySelectorAll(".product")
+        : [];
+
+    var cartCount = document.getElementById("cartCount");
+    var cartLink = document.getElementById("cartLink");
+
+
+    // =====================================
+    // 3. ADD TO CART
+    // =====================================
+
+    var cartItems = [];
+
+    if (productList) {
+
+        productList.addEventListener("click", function (e) {
+
+            var button = e.target.closest(".add-cart-btn");
+
+            if (!button) return;
+
+            var card = button.closest(".product");
+
+            if (!card) return;
+
+            var productName = card.querySelector("h3")
+                ? card.querySelector("h3").textContent.trim()
+                : "Unnamed Product";
+
+            cartItems.push(productName);
+
+            if (cartCount) {
+                cartCount.textContent = cartItems.length;
+            }
+
+            button.innerHTML =
+                '<i class="fa-solid fa-check"></i> Added to Cart';
+
+            button.classList.add("added");
+
+            window.setTimeout(function () {
+
+                button.innerHTML =
+                    '<i class="fa-solid fa-cart-plus"></i> Add to Cart';
+
+                button.classList.remove("added");
+
+            }, 1200);
+
+        });
+
+    }
+
+
+    // =====================================
+    // 4. CART SUMMARY
+    // =====================================
+
+    if (cartLink) {
+
+        cartLink.addEventListener("click", function (e) {
+
+            e.preventDefault();
+
+            if (cartItems.length === 0) {
+
+                alert("Your cart is empty. Add some products first!");
+
+                return;
+            }
+
+            var summary = cartItems.map(function (name, index) {
+
+                return (index + 1) + ". " + name;
+
+            }).join("\n");
+
+            alert(
+                "YOUR CART (" + cartItems.length + " items)\n\n" +
+                summary
+            );
+
+        });
+
+    }
+
+
+    // =====================================
+    // 5. CATEGORY FILTER
+    // =====================================
+
+    function showCategory(cat) {
+
+        if (
+            cat === "all" ||
+            !categories[cat]
+        ) {
+
+            if (categoryList) {
+                categoryList.classList.remove("hidden");
+            }
+
+            if (productList) {
+                productList.classList.add("hidden");
+            }
+
+            if (backBtn) {
+                backBtn.style.display = "none";
+            }
+
+            if (pageTitle) {
+                pageTitle.innerHTML = "Our <span>Products</span>";
+            }
+
+            if (pageDesc) {
+                pageDesc.textContent =
+                    "Explore our furniture and interior design collection.";
+            }
+
+            document.title = "Products - Interio Hub";
+
+            return;
+        }
+
+
+        if (categoryList) {
+            categoryList.classList.add("hidden");
+        }
+
+        if (productList) {
+            productList.classList.remove("hidden");
+        }
+
+        if (backBtn) {
+            backBtn.style.display = "inline-block";
+        }
+
+
+        // Show selected category products
+
+        for (var i = 0; i < products.length; i++) {
+
+            var productCategory =
+                products[i].getAttribute("data-category");
+
+            if (productCategory === cat) {
+
+                products[i].classList.remove("hidden");
+
+            } else {
+
+                products[i].classList.add("hidden");
+
+            }
+
+        }
+
+
+        if (pageTitle) {
+
+            pageTitle.innerHTML =
+                "<span>" + categories[cat].title + "</span> Collection";
+
+        }
+
+        if (pageDesc) {
+
+            pageDesc.textContent = categories[cat].desc;
+
+        }
+
+        document.title =
+            categories[cat].title + " - Interio Hub";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    // =====================================
+    // 6. CATEGORY LINKS
+    // =====================================
+
+    var links = document.querySelectorAll("[data-cat]");
+
+    links.forEach(function (link) {
+
+        link.addEventListener("click", function (e) {
+
+            e.preventDefault();
+
+            var cat = this.getAttribute("data-cat");
+
+            if (!categories[cat] && cat !== "all") return;
+
+            history.pushState(null, "", "#" + cat);
+
+            showCategory(cat);
+
+            // Close dropdown / remove focus
+
+            if (document.activeElement) {
+                document.activeElement.blur();
+            }
+
+        });
+
+    });
+
+
+    // =====================================
+    // 7. BACK BUTTON
+    // =====================================
+
+    if (backBtn) {
+
+        backBtn.addEventListener("click", function (e) {
+
+            e.preventDefault();
+
+            history.pushState(null, "", "#all");
+
+            showCategory("all");
+
+        });
+
+    }
+
+
+    // =====================================
+    // 8. BROWSER BACK / FORWARD
+    // =====================================
+
+    window.addEventListener("popstate", function () {
+
+        var cat = location.hash.replace("#", "") || "all";
+
+        showCategory(cat);
+
+    });
+
+
+    // Load category from URL
+
+    showCategory(location.hash.replace("#", "") || "all");
+
+
+    // =====================================
+    // 9. NEWSLETTER
+    // =====================================
+
+    var newsletterForm =
+        document.getElementById("newsletterForm");
+
+    if (newsletterForm) {
+
+        newsletterForm.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            alert("Thank you for subscribing!");
+
+            this.reset();
+
+        });
+
+    }
+
+
+    // =====================================
+    // 10. NAVBAR HOVER ANIMATION
+    // =====================================
+
+    var header = document.querySelector(".site-header");
+
+    if (header) {
+
+        var inner = header.querySelector(".inner");
+        var search = header.querySelector(".search-bar");
+
+        if (inner) {
+
+            // Main navbar items only
+
+            var items = Array.from(
+                header.querySelectorAll(
+                    "#nav > li, #signin-logo, #cart"
+                )
+            );
+
+            // Create moving pill
+
+            var pill = document.createElement("i");
+
+            pill.className = "pill";
+
+            inner.prepend(pill);
+
+
+            // Add animation class
+
+            items.forEach(function (el) {
+
+                el.classList.add("fx");
+
+            });
+
+
+            // Position pill
+
+            function place(r, b) {
+
+                pill.style.width = r.width + "px";
+
+                pill.style.height = r.height + "px";
+
+                pill.style.transform =
+                    "translate(" +
+                    (r.left - b.left) + "px," +
+                    (r.top - b.top) + "px)";
+
+            }
+
+
+            // Move pill to hovered item
+
+            function moveTo(el) {
+
+                var target =
+                    el.querySelector(":scope > a") || el;
+
+                var r = target.getBoundingClientRect();
+
+                var b = inner.getBoundingClientRect();
+
+                if (pill.style.opacity !== "1") {
+
+                    pill.style.transition = "none";
+
+                    place(r, b);
+
+                    pill.offsetWidth;
+
+                    pill.style.transition = "";
+
+                } else {
+
+                    place(r, b);
+
+                }
+
+                pill.style.opacity = "1";
+
+            }
+
+
+            // Activate navbar item
+
+            function activate(el) {
+
+                items.forEach(function (item) {
+
+                    item.classList.toggle(
+                        "is-active",
+                        item === el
+                    );
+
+                });
+
+                header.classList.add("fx-on");
+
+                moveTo(el);
+
+            }
+
+
+            // Clear navbar effect
+
+            function clear() {
+
+                items.forEach(function (item) {
+
+                    item.classList.remove("is-active");
+
+                });
+
+                header.classList.remove("fx-on");
+
+                pill.style.opacity = "0";
+
+            }
+
+
+            // Hover and focus events
+
+            items.forEach(function (el) {
+
+                el.addEventListener("mouseenter", function () {
+
+                    activate(el);
+
+                });
+
+                el.addEventListener("focusin", function () {
+
+                    activate(el);
+
+                });
+
+            });
+
+
+            inner.addEventListener("mouseleave", clear);
+
+            inner.addEventListener("focusout", function (e) {
+
+                if (!inner.contains(e.relatedTarget)) {
+
+                    clear();
+
+                }
+
+            });
+
+
+            // =====================================
+            // 11. SEARCH BAR EFFECT
+            // =====================================
+
+            if (search) {
+
+                search.addEventListener("mouseenter", function () {
+
+                    clear();
+
+                    header.classList.add("search-on");
+
+                });
+
+                search.addEventListener("mouseleave", function () {
+
+                    header.classList.remove("search-on");
+
+                });
+
+            }
+
+        }
+
+    }
+
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Interio Hub</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #E8DCCB;
+      --card: #F4ECDF;
+      --text: #3E2C22;
+      --text-2: #8A7059;
+      --border: #D3C2AB;
+      --cta: #7A5239;
+      --cta-hover: #3E2C22;
+      --accent: #D1A574;
+      --dark: #3E2C22;
+      --on-dark: #F4ECDF;
+      --ok: #7A5239;
+      --err: #B3261E;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: 'DM Sans', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 16px
+    }
+
+    h1,
+    h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600
+    }
+
+    a {
+      color: var(--cta)
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      font: inherit;
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px
+    }
+
+    .field {
+      margin-bottom: 16px
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 14px;
+      min-height: 1.3em
+    }
+
+    .status.ok {
+      color: var(--ok)
+    }
+
+    .status.err {
+      color: var(--err)
+    }
+
+    .wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      width: 100%;
+      max-width: 920px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 32px rgba(62, 44, 34, .18)
+    }
+
+    .info {
+      background: var(--dark);
+      color: var(--on-dark);
+      padding: 48px 36px
+    }
+
+    .info h1 {
+      font-size: 32px;
+      margin-bottom: 10px
+    }
+
+    .info p {
+      opacity: .85;
+      margin-bottom: 28px
+    }
+
+    .info dt {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 16px
+    }
+
+    .info dd {
+      margin: 0
+    }
+
+    .info a {
+      color: var(--on-dark)
+    }
+
+    .form-side {
+      background: var(--card);
+      padding: 48px 36px
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: #fff8;
+      border: 1px solid var(--border);
+      border-radius: 8px
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--cta)
+    }
+
+    button {
+      padding: 13px 32px;
+      background: var(--cta);
+      color: var(--card);
+      border: 0;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .3s
+    }
+
+    button:hover {
+      background: var(--cta-hover)
+    }
+
+    @media(max-width:760px) {
+      .wrap {
+        grid-template-columns: 1fr
+      }
+
+      .two {
+        grid-template-columns: 1fr
+      }
+
+      .info,
+      .form-side {
+        padding: 32px 24px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="info">
+      <h1>Let's talk</h1>
+      <p>Tell us about your space and we will get back to you within one working day.</p>
+      <dl>
+        <dt>Visit</dt>
+        <dd>Karachi, Pakistan</dd>
+        <dt>Email</dt>
+        <dd><a href="mailto:hello@interiohub.com">hello@interiohub.com</a></dd>
+        <dt>Call</dt>
+        <dd><a href="tel:+920000000000">+92 000 0000000</a></dd>
+        <dt>Hours</dt>
+        <dd>Mon to Sat, 10am to 7pm</dd>
+        <dt>Location</dt>
+        <dd>Karachi, Pakistan</dd>
+        <!-- RIGHT SIDE: GOOGLE MAP -->
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.5206709466333!2d67.08483447442897!3d24.846060645835852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33db7af2d3fcd%3A0xdf4ae9d4ba6f3c5!2sFine%20Xperts%20Interior!5e0!3m2!1sen!2s!4v1796290901705!5m2!1sen!2s"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        </dt>
+      </dl>
+    </section>
+    <section class="form-side">
+      <form>
+        <div class="two">
+          <div class="field"><label for="n">Your name</label><input id="n" name="name" type="text" autocomplete="name"
+              required></div>
+          <div class="field"><label for="e">Email address</label><input id="e" name="e" type="email"
+              autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="s">What do you need?</label><select id="s" name="subject" required>
+            <option value="">Select a topic</option>
+            <option>Home interiors</option>
+            <option>Office furniture</option>
+            <option>Restaurant or shop</option>
+            <option>Custom furniture</option>
+            <option>Something else</option>
+          </select></div>
+        <div class="field"><label for="m">Message</label><textarea id="m" name="message" required></textarea></div>
+        <button type="submit">Send message</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <script>
+    document.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, s = f.querySelector('.status');
+      var pw = f.querySelector('[name=password]'), cf = f.querySelector('[name=confirm]');
+      if (pw && cf && pw.value !== cf.value) {
+        s.textContent = 'Passwords do not match.';
+        s.className = 'status err';
+        cf.focus();
+        return;
+      }
+      s.textContent = 'Thank you! We will get back to you soon.';
+      s.className = 'status ok';
+      f.reset();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery</title>
+
+<style>
+    body {
+                font: 450 15px/1.2 'DM Sans', system-ui, sans-serif;
+                margin: 0;
+            }
+         #navigation-bar {
+                height: fit-content;
+                /* display: flex; */
+                width: 100%;
+                height: 77px;
+                background-color: beige;
+            }
+
+        header {
+                height: fit-content;
+                place-items: center;
+                
+                align-content: center; 
+                text-align: center;
+                width: 100% auto;
+                border-radius: 10px;
+                background-color:#c8a27a;
+                padding-bottom: 10px;
+            }
+            #header-heading
+            {
+                box-shadow: 2px 4px 4px  rgb(161, 126, 77);
+                padding-left: 9px;
+                padding-right: 9px;
+                padding-bottom: 7px;
+                padding-top: 7px;
+                margin-top: 15px;
+                border-top-left-radius: 10px;
+                border-bottom-left-radius: 10px ;
+                border-top-right-radius: 10px ;
+                border-bottom-right-radius: 10px ;
+                background-color:burlywood;
+                width: fit-content;
+            }
+
+        #page-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        aside 
+            {
+            position: sticky;                 
+            top: 20px;
+            width: 20%;
+            padding: 20px;
+            background-color: burlywood;
+            box-sizing: border-box;
+            }
+
+         #sidebar-inner {
+             position: sticky;
+            top: 20px;
+            }
+        #sidebar-inner a
+            {
+                font-weight: bold;
+                color: inherit;
+                text-decoration: none;
+            }
+
+        main {
+                width: 80% ;
+                height: 100%;
+                padding: 30px 40px;
+                background-color: #e8dccb;
+            }
+             html
+             {
+                scroll-behavior: smooth;
+             }
+
+        footer
+            {
+                padding-top: 20px;
+                text-align: center;
+                width: 100%;
+                height: 40px;
+                background-color: rgb(56, 35, 7);
+                color: white;
+            }
+            table
+            {
+                justify-self: center;
+                justify-content: center;
+               
+                box-shadow: 2px 2px 5px black;
+                border-radius: 10px;   
+                border: 4px solid;
+            }
+            th,td
+            {
+                border-radius: 5px;
+                border: 2px double;
+                text-align: center;
+                padding: 30px;
+            }
+            main h1 {
+    scroll-margin-top: 20px;
+}
+
+
+
+
+</style>
+
+</head>
+
+<body>
+    <iframe src="nav.html" frameborder="0" scrolling="no" id="navigation-bar"></iframe>
+    <header>
+        <div id="header-heading">
+            <h1>Delivery Charges & Shipping Information</h1>
+            <h2>Fast, safe delivery of your furniture and décor, right to your doorstep.</h2>
+        </div>
+    </header>
+    <div id="page-wrapper">
+
+        <aside >
+            <div id="sidebar-inner">
+        <h3>Quick Links/Navigation</h3>
+        <ul>
+          
+                <li><a href="#delivery-areas">Delivery Areas</a></li>
+            <br>
+            <li><a href="#delivery-chareges">Delivery Charges</a></li>
+            <br>
+           <li> <a href="#time">Estimated Delivery Time</a></li>
+            <br>
+            <li><a href="#how">How Delivery Works</a></li>
+            <br>
+            <li><a href="#what-includes">What's Include</a></li>
+            <br>
+           <li> <a href="#order-arrives"> When Your Order Arrives</a></li>
+            <br>
+           <li> <a href="#missed">Missed or Rescheduled Deliveries</a></li>
+            <br>
+           <li> <a href="#FAQs">FAQ's</a></li>
+            <br>
+           <li> <a href="#navigation-bar">Top</a></li>
+            <br>
+        </ul>
+        </div>
+
+
+
+        </aside>
+
+        <main>
+            <ol>
+
+                <h1 id="delivery-areas"> <li>Delivery Areas</li></h1>
+                <li>All over Karachi</li>
+                <h4>You can also request a custom delivery, For that, Contact us.</h4>
+                <hr>
+                <h1 id="deliver-charges"><li>Delivery Charges</li></h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order Value</th>
+                            <th>Karachi</th>
+                            <th>Other Locations</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Below Rs.10,000</td>
+                            <td>Rs.2000</td>
+                            <td>Depends Upon the location</td>
+                        </tr>
+                        <tr>
+                            <td>Rs.10,000-50,000</td>
+                            <td>Rs.1000</td>
+                            <td>Depends Upon the location</td>
+                        </tr>
+                        <tr>
+                            <td>Above Rs.50,000</td>
+                            <td> Free </td>
+                            <td>Depends Upon the location</td>
+                        </tr>
+
+                            
+                    </tbody>
+                </table>
+                <p>Large and heavy items (sofa sets, beds, wardrobes, dining tables) may carry extra handling charges of Rs. [XXX].
+
+Free delivery within the city on all installment orders, as stated on our installment page. Make sure this matches your final policy</p>    
+                <hr>
+                <h1 id="time"><li>Estimated Delivery Time</li></h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product Type</th>
+                            <th>Karachi</th>
+                            <th>Other Cities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ready-stock items</td>
+                            <td>1-2 Working Days</td>
+                            <td>7-14 Working Days</td>
+                        </tr>
+                        <tr>
+                            <td>Made-to-order Products</td>
+                            <td>5-10 Working Days</td>
+                            <td>17-24 Working Days</td>
+                        </tr>
+                        <tr>
+                            <td>Custom Design Packages</td>
+                            <td>As agreed with your designed </td>
+                            <td>As agreed</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>Delivery times start from order confirmation, or from approval for installment orders. Working days exclude Sundays and public holidays.</p>
+        <hr>
+                <h1 id="how"><li> How Delivery Works</li></h1>
+                <ul>
+                    <li><h3>Order confirmed.</h3> You receive a confirmation by SMS, email or WhatsApp.</li>
+                    <li><h3>Preparation.</h3> Your items are inspected, packed and prepared for dispatch.</li>
+                    <li><h3>Dispatch notice.</h3> We contact you with the delivery date and time slot.</li>
+                    <li><h3>Delivery and setup.</h3> Our team delivers and, where applicable, assembles your furniture in place.</li>
+                    <li><h3>Check and sign.</h3> Inspect your items and sign the delivery receipt.</li>
+                </ul>
+        <hr>
+                <h1 id="what-includes"><li>What's Includes</li></h1>  
+                <ul>
+                    <li>Careful packaging to prevent damage</li>
+                    <li>Delivery to your doorstep</li>
+                    <li>Free assembly on [selected furniture]</li>
+                    <li>Delivery tracking updates via [WhatsApp / SMS]</li>
+                </ul> 
+                <ul>
+                    <li><h1>Not Included</h1></li>
+                </ul>             
+                <ul>
+                    <li>Moving items up stairs beyond [2nd floor] if there's no lift. An extra charge of Rs. [XXX] per floor may apply.</li>
+                    <li>Removal of old furniture</li>
+                    <li>Wall mounting or electrical work, unless it's part of a design package</li>
+                </ul>
+        <hr>
+                <h1 id="order-arrives"><li>When Your Order Arrives</li></h1>
+                <p>Please check your items in front of the delivery terms:</p>
+                <ul>
+                    <li>Look for visible damage, scratches or missing parts</li>
+                    <li>Confirm the products match your order</li>
+                    <li>Report any issue within [24–48 hours], with photos, via WhatsApp or phone</li>
+                </ul>
+                <p>See our [Return&Refund Policy] for what happens next.</p>
+        <hr>
+                <h1 id="missed"><li> Missed or Rescheduled Deliveries</li></h1>
+                <ul>
+                    <li>If you're unavailable, we'll try again once. Rescheduling is free with [24 hours'] notice.</li>
+                    <li>After [2] failed attempts, a re-delivery fee of Rs. [XXX] may apply.</li>
+                    <li>To reschedule, call or WhatsApp [03XX-XXXXXXX].</li>
+                </ul>
+        <hr>
+                <h1 id="FAQs"><li>FAQ's</li></h1>
+                <p>
+
+<b>Can I change my delivery address after ordering?</b>
+<br>
+Yes, before dispatch. Contact us as soon as possible.
+
+<b>Can I choose a delivery time?</b>
+<br>
+Yes. We offer [morning / afternoon / evening] slots, subject to availability.
+<br>
+
+<b>Do you offer cash on delivery (COD)?</b>
+<br>
+[Yes, in Karachi / No.] [Add COD fee if any.]
+<br>
+
+<b>What if my item arrives damaged?</b>
+<br>
+Don't worry. Report it within [24–48 hours] with photos and we will repair or replace it.
+<br>
+
+<b>Can I track my order?</b>
+<br>
+Yes. We will send you updates via [WhatsApp / SMS].
+<br>
+
+<b>Do you deliver during Eid or public holidays?</b>
+<br>
+Delivery may be delayed during public holidays and peak seasons. We'll keep you informed.
+                </p>
+        
+
+
+
+
+                
+            </ol>
+            </main>
+            
+            
+    </div>
+    <footer>
+
+    </footer>
+</body>
+
+</html>

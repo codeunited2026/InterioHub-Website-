@@ -1,0 +1,577 @@
+/* =====================================================
+   INTERIO HUB - theme.css
+   ALL colors for the site. Link it AFTER layout.css.
+   Change a color here and every page updates.
+   ===================================================== */
+
+:root {
+  /* core palette */
+  --sand: #e8dccb;
+  /* header, bars, light surfaces */
+  --page: #e3cfaf;
+  /* page background */
+  --card: #f4ecdf;
+  /* cards, popups, light text on dark */
+  --espresso: #3e2c22;
+  /* text, footer, dark surfaces */
+  --espresso-dk: #2a1d16;
+  /* hover on dark surfaces */
+  --mocha: #8a7059;
+  /* pills, hover, secondary buttons */
+  --tan: #c8a27a;
+  /* accent */
+  --tan-dark: #b38b63;
+  /* accent hover */
+  --cta: #7a5239;
+  /* primary buttons */
+  --border: #d3c2ab;
+  --search-bg: #f5f2ee;
+  --whatsapp: #25d366;
+  --whatsapp-dk: #1ebe57;
+
+  /* old variable names from the original CSS, mapped to the palette */
+  --plum: var(--espresso);
+  --blush: var(--sand);
+  --rose: var(--tan);
+  --bg: var(--page);
+  --text: var(--espresso);
+  --text-2: var(--mocha);
+  --accent: var(--tan);
+  --brown: var(--espresso);
+  --light-brown: var(--mocha);
+  --white: var(--card);
+  --bar: var(--espresso);
+  --gold: var(--sand);
+  --frame: var(--espresso);
+  --acc: var(--tan);
+  --ink: var(--espresso);
+  --mut: var(--mocha);
+  --line: var(--border);
+}
+
+/* ===== PAGE ===== */
+body {
+  background: var(--page);
+  color: var(--espresso);
+}
+
+/* ===== HEADER / NAVBAR ===== */
+.site-header {
+  background: var(--sand);
+  color: var(--espresso);
+  box-shadow: 5px 5px 4px var(--espresso);
+}
+
+.site-header li.is-active>a,
+.site-header li>a:focus-visible {
+  color: var(--sand);
+}
+
+.site-header .pill {
+  background: var(--mocha);
+}
+
+/* search */
+.search-bar {
+  background: var(--search-bg);
+}
+
+.search-bar:focus-within {
+  border-color: var(--tan);
+  box-shadow: 0 4px 14px rgba(200, 162, 122, .25);
+}
+
+.search-bar input {
+  color: var(--espresso);
+}
+
+.search-bar button {
+  background: var(--tan);
+  color: var(--card);
+}
+
+.search-bar button:hover {
+  background: var(--tan-dark);
+}
+
+/* sign in + cart icons */
+#signin-logo.is-active a,
+#cart.is-active a,
+#signin-logo a:focus-visible,
+#cart a:focus-visible {
+  color: var(--sand);
+}
+
+#cartCount {
+  background: var(--cta);
+  color: var(--sand);
+  border-color: var(--sand);
+}
+
+/* dropdown */
+.site-header .dropdown-menu {
+  background: var(--sand);
+  border-color: rgba(62, 44, 34, .15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+}
+
+.site-header .dropdown-menu li a {
+  color: var(--espresso);
+}
+
+.site-header .dropdown-menu li a:hover {
+  background: var(--mocha);
+  color: var(--sand);
+}
+
+/* ===== PAGE HEADING ===== */
+.page-heading h1 {
+  color: var(--espresso);
+}
+
+.page-heading h1 span {
+  color: var(--mocha);
+}
+
+.page-heading p {
+  color: var(--text-2);
+}
+
+#backBtn {
+  background: var(--espresso);
+  color: var(--card);
+}
+
+#backBtn:hover {
+  background: var(--mocha);
+}
+
+/* ===== HERO ===== */
+.hero-section {
+  color: var(--card);
+}
+
+.hero-shade {
+  background: rgba(0, 0, 0, .55);
+}
+
+.hero-content p {
+  color: var(--sand);
+}
+
+/* ===== FILTER BAR ===== */
+.filter-section {
+  background: var(--sand);
+  color: var(--espresso);
+  box-shadow: 5px 5px 4px var(--espresso);
+}
+
+.filter-section .filter-btn {
+  color: var(--espresso);
+}
+
+.filter-section .filter-btn.is-active,
+.filter-section .filter-btn:focus-visible {
+  color: var(--sand);
+}
+
+.filter-section .f-pill {
+  background: var(--mocha);
+}
+
+.filter-section .filter-btn:hover,
+.filter-section .filter-btn:hover a,
+.filter-section .filter-btn.is-active,
+.filter-section .filter-btn.is-active a,
+.filter-section .filter-btn:focus-visible,
+.filter-section .filter-btn:focus-visible a {
+  color: var(--sand) !important;
+}
+
+/* fallback while the JS pill isn't running */
+.filter-section:not(.js-ready) .filter-btn:hover,
+.filter-section:not(.js-ready) .filter-btn.active {
+  background: var(--mocha);
+}
+
+/* ===== GALLERY ===== */
+.gallery-grid {
+  box-shadow: 0 0 2px var(--espresso);
+}
+
+.gallery-item {
+  background-color: var(--espresso);
+}
+
+.gallery-item img {
+  box-shadow: 0 4px 20px var(--espresso);
+}
+
+.gallery-item .overlay {
+  background: rgba(0, 0, 0, .5);
+  color: var(--card);
+}
+
+.gallery-item:hover .overlay {
+  border-color: var(--espresso);
+}
+
+.overlay span {
+  color: var(--tan);
+}
+
+/* ===== CTA SECTION ===== */
+.cta-section {
+  background: var(--espresso);
+  color: var(--sand);
+}
+
+.cta-section p {
+  color: var(--tan);
+}
+
+.cta-btn {
+  background: transparent;
+  color: var(--sand);
+  border-color: var(--sand);
+}
+
+.cta-btn:hover {
+  background: var(--sand);
+  color: var(--espresso);
+}
+
+/* ===== LEGACY SIDE PANEL ===== */
+.side-panel-wrapper:target .panel-close-overlay {
+  background: rgba(0, 0, 0, .5);
+}
+
+.side-panel-content {
+  background: var(--card);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+}
+
+.close-x {
+  color: var(--espresso);
+}
+
+/* ===== PROJECT GALLERY / DETAIL ===== */
+.top {
+  background: var(--espresso);
+  color: var(--card);
+}
+
+.bar {
+  background: var(--bar);
+}
+
+.bar label {
+  color: var(--gold);
+}
+
+.wrap {
+  border-color: var(--border);
+}
+
+.frame {
+  background: var(--frame);
+}
+
+.card:hover .frame,
+.card:focus-visible .frame {
+  background: var(--espresso-dk);
+}
+
+.img {
+  background-color: var(--border);
+}
+
+.cap {
+  background: rgba(0, 0, 0, .35);
+  color: var(--gold);
+}
+
+.cap p {
+  color: var(--tan);
+}
+
+.back {
+  color: var(--acc);
+}
+
+.badge {
+  background: var(--bar);
+  color: var(--gold);
+}
+
+.dh .sub {
+  color: var(--mut);
+}
+
+.meta {
+  border-color: var(--line);
+  background: var(--card);
+}
+
+.meta div {
+  border-color: var(--line);
+}
+
+.meta small {
+  color: var(--mut);
+}
+
+.prods li {
+  border-color: var(--line);
+}
+
+.prods span {
+  color: var(--mut);
+}
+
+.pn {
+  border-color: var(--line);
+}
+
+.pn a:hover {
+  color: var(--acc);
+}
+
+.pill {
+  background: rgba(62, 44, 34, .85);
+  color: var(--gold);
+}
+
+.lbl {
+  background: linear-gradient(transparent, rgba(0, 0, 0, .8));
+  color: var(--card);
+}
+
+.lbl p {
+  color: var(--tan);
+}
+
+/* checkbox-filter label highlight */
+body:has(#f-all:checked) label[for=f-all],
+body:has(#f-residential:checked) label[for=f-residential],
+body:has(#f-commercial:checked) label[for=f-commercial],
+body:has(#f-kitchen:checked) label[for=f-kitchen],
+body:has(#f-bedroom:checked) label[for=f-bedroom],
+body:has(#f-outdoor:checked) label[for=f-outdoor],
+body:has(#f-furniture:checked) label[for=f-furniture] {
+  color: var(--card);
+  border-color: var(--gold);
+}
+
+/* ===== PROJECT POPUP ===== */
+.shade {
+  background: rgba(0, 0, 0, .55);
+}
+
+.mbox {
+  background: var(--card);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+}
+
+.mx {
+  background: var(--card);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+
+.mx:hover {
+  background: var(--sand);
+}
+
+.mnav {
+  border-color: var(--line);
+}
+
+.mnav a:not(.btn):hover {
+  color: var(--acc);
+}
+
+.mnav .btn {
+  background: var(--bar);
+  color: var(--gold);
+}
+
+/* ===== CTA ROW + BUTTONS ===== */
+.cta {
+  background: var(--sand);
+  color: var(--espresso);
+  border-color: rgba(232, 220, 203, .2);
+}
+
+.cta a {
+  background: var(--mocha);
+  color: var(--sand);
+}
+
+.cta h2 em {
+  color: var(--tan);
+}
+
+.btn {
+  background: var(--sand);
+  color: var(--espresso);
+}
+
+.btn:hover {
+  background: var(--tan);
+}
+
+/* ===== ADD TO CART ===== */
+.add-cart-btn {
+  background: linear-gradient(135deg, var(--cta), var(--mocha));
+  color: var(--card);
+  box-shadow: 0 4px 10px rgba(62, 44, 34, .25);
+}
+
+.add-cart-btn:hover {
+  background: linear-gradient(135deg, var(--mocha), var(--tan));
+  box-shadow: 0 7px 14px rgba(62, 44, 34, .3);
+}
+
+/* ===== FOOTER ===== */
+.edge {
+  background: var(--espresso);
+}
+
+.site-footer {
+  background: var(--espresso);
+  color: var(--sand);
+  border-top-color: var(--tan);
+}
+
+.site-footer a:focus-visible {
+  outline-color: var(--tan);
+}
+
+.wave-link::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4Q6 0 12 4T24 4' fill='none' stroke='%23c8a27a' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+.site-footer .cta {
+  background: none;
+  color: var(--sand);
+  border-color: rgba(232, 220, 203, .2);
+}
+
+.site-footer .cta h2 {
+  color: var(--sand);
+}
+
+.site-footer .btn {
+  background: var(--mocha);
+  color: var(--sand);
+}
+
+.site-footer .btn:hover {
+  background: var(--tan);
+  color: var(--espresso);
+}
+
+.cols h3 {
+  color: var(--tan);
+}
+
+.news input {
+  border-color: var(--mocha);
+  color: var(--sand);
+}
+
+.news input::placeholder {
+  color: var(--sand);
+}
+
+.news input:focus {
+  border-color: var(--tan);
+  box-shadow: 0 4px 14px rgba(200, 162, 122, .25);
+}
+
+.news button {
+  background: var(--tan);
+  color: var(--espresso);
+}
+
+.news button:hover {
+  background: var(--tan-dark);
+}
+
+.bottom {
+  border-color: rgba(232, 220, 203, .2);
+  color: var(--sand);
+}
+
+/* ===== WHATSAPP ===== */
+.whatsapp-float {
+  background-color: var(--whatsapp);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+}
+
+.whatsapp-float:hover {
+  background-color: var(--whatsapp-dk);
+}
+
+/* =====================================================
+   SERVICES PAGE COLORS
+   ===================================================== */
+:root {
+  --muted: var(--mocha);
+  --surface: var(--card);
+  --on-accent: var(--espresso);
+}
+
+:focus-visible {
+  outline-color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page-head {
+  background-color: var(--sand);
+}
+
+.list {
+  border-left-color: var(--border);
+}
+
+.list button {
+  color: var(--muted);
+}
+
+.list button[aria-selected="true"] {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.panel {
+  /* background: var(--surface); */
+  border-color: var(--border);
+}
+
+.ph {
+  background: var(--border);
+  color: var(--muted);
+}
+
+.panel .ph {
+  border-color: var(--espresso);
+}
+
+.panel .btn {
+  background: var(--cta);
+    color: var(--sand);
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+}
+
+.panel .btn:hover {
+  background: var(--mocha);
+}

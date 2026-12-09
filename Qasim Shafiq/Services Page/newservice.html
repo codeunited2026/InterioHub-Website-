@@ -1,52 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our services | Interio Hub</title>
-<style>
-/* Theme: Steel and Ice. Swap the :root colours for any theme from the earlier list. */
-:root{--bg:#14181C;--surface:#1F252B;--text:#ECF1F5;--muted:#9AA6B0;--border:#303A43;--accent:#7FD1E8;--on-accent:#14181C}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,"Segoe UI",sans-serif}
-h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 .4em}
-h3{font-size:1.25rem}p{margin:0 0 1em}a{color:inherit}
-.wrap{width:min(1120px,92%);margin:auto}.muted{color:var(--muted)}
-.top{border-bottom:1px solid var(--border);padding:1rem 0}.top .wrap{display:flex;justify-content:space-between;align-items:center}
-.top b{font-family:Georgia,serif;font-size:1.4rem;font-weight:400}.top a{text-decoration:none;color:var(--muted)}
-.page-head{padding:3.5rem 0 2rem}.page-head h1{font-size:clamp(2.2rem,5vw,3.6rem)}
-.ph{background:var(--border);display:grid;place-items:center;color:var(--muted);font-size:.85rem}
-.btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:.6rem 1.2rem;border-radius:4px;text-decoration:none;font:inherit;font-weight:600;border:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-main{padding-bottom:4rem}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-/* ---- Template-specific CSS ---- */
-.tabs{display:grid;grid-template-columns:340px 1fr;gap:2rem}
-.list{display:flex;flex-direction:column;border-left:2px solid var(--border)}
-.list button{background:none;border:0;color:var(--muted);text-align:left;padding:.7rem 1rem;font:inherit;cursor:pointer;margin-left:-2px;border-left:2px solid transparent}
-.list button[aria-selected="true"]{color:var(--text);border-color:var(--accent);background:var(--surface)}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1.5rem}.panel .ph{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:4px;margin-bottom:1.2rem;background:var(--border)}
-@media(max-width:800px){.tabs{grid-template-columns:1fr}}
-</style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Our services | Interio Hub</title>
+    <style>
+        /* Theme: Steel and Ice. Swap the :root colours for any theme from the earlier list. */
+        :root {
+            --bg: #14181C;
+            --surface: #1F252B;
+            --text: #ECF1F5;
+            --muted: #9AA6B0;
+            --border: #303A43;
+            --accent: #7FD1E8;
+            --on-accent: #14181C
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 1rem/1.6 system-ui, "Segoe UI", sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            line-height: 1.15;
+            margin: 0 0 .4em
+        }
+
+        h3 {
+            font-size: 1.25rem
+        }
+
+        p {
+            margin: 0 0 1em
+        }
+
+        a {
+            color: inherit
+        }
+
+        .wrap {
+            width: min(1120px, 92%);
+            margin: auto
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .top {
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0
+        }
+
+        .top .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .top b {
+            font-family: Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: 400
+        }
+
+        .top a {
+            text-decoration: none;
+            color: var(--muted)
+        }
+
+        .page-head {
+            padding: 3.5rem 0 2rem
+        }
+
+        .page-head h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem)
+        }
+
+        .ph {
+            background: var(--border);
+            display: grid;
+            place-items: center;
+            color: var(--muted);
+            font-size: .85rem
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--on-accent);
+            padding: .6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font: inherit;
+            font-weight: 600;
+            border: 0;
+            cursor: pointer
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px
+        }
+
+        main {
+            padding-bottom: 4rem
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+
+        /* ---- Template-specific CSS ---- */
+        .tabs {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 2rem
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            border-left: 2px solid var(--border)
+        }
+
+        .list button {
+            background: none;
+            border: 0;
+            color: var(--muted);
+            text-align: left;
+            padding: .7rem 1rem;
+            font: inherit;
+            cursor: pointer;
+            margin-left: -2px;
+            border-left: 2px solid transparent
+        }
+
+        .list button[aria-selected="true"] {
+            color: var(--text);
+            border-color: var(--accent);
+            background: var(--surface)
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.5rem
+        }
+
+        .panel .ph {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16/8;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 1.2rem;
+            background: var(--border)
+        }
+
+        @media(max-width:800px) {
+            .tabs {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
 </head>
+
 <body>
-<header class="top"><div class="wrap"><b>Interio Hub</b><a href="#">Home</a></div></header>
-<main>
-<div class="wrap">
-<div class="page-head"><h1>Our services</h1><p class="muted">Pick a service on the left, read it on the right.</p></div>
-<div class="tabs"><div class="list" role="tablist"><button role="tab" data-i="0">Custom office furniture design and manufacturing</button><button role="tab" data-i="1">Restaurant furniture and interior work</button><button role="tab" data-i="2">Home kitchen design and installation</button><button role="tab" data-i="3">Bedroom furniture and wardrobe manufacturing</button><button role="tab" data-i="4">Interior design and space planning</button><button role="tab" data-i="5">Office interior solutions</button><button role="tab" data-i="6">Furniture repair and modification</button><button role="tab" data-i="7">Display counters and commercial racks</button><button role="tab" data-i="8">Custom furniture manufacturing</button><button role="tab" data-i="9">Civil, electrical, plumbing and mechanical works</button><button role="tab" data-i="10">Pre-engineered and infrastructure works</button></div><div class="panel"><video class="ph" id="pv" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><p id="perr" class="muted" hidden></p><h2 id="pt"></h2><p class="muted" id="pd"></p><a class="btn" href="#">Enquire</a></div></div>
-</div>
-</main>
-<script>
-const S=[["Custom office furniture design and manufacturing", "Desks, workstations, storage and meeting tables built for your layout.", "commerical.mp4"], ["Restaurant furniture and interior work", "Seating, counters and fit-outs that hold up to daily service.", "commerical.mp4"], ["Home kitchen design and installation", "Cabinets, worktops and appliances planned and fitted by our team.", "kitchen.mp4"], ["Bedroom furniture and wardrobe manufacturing", "Beds, wardrobes and storage made to the size of your room.", "bedroom.mp4"], ["Interior design and space planning", "Layouts, materials and colour schemes for homes and businesses.", "hero.mp4"], ["Office interior solutions", "Partitions, ceilings, flooring and furniture for a complete workspace.", "commerical.mp4"], ["Furniture repair and modification", "Restore, resize or restyle furniture you already own.", "residental.mp4"], ["Display counters and commercial racks", "Shop counters, shelving and display units for retail.", "commerical.mp4"], ["Custom furniture manufacturing", "Any piece, in the material and finish you choose.", "hero.mp4"], ["Civil, electrical, plumbing and mechanical works", "Supporting works handled alongside your interior project.", "commerical.mp4"], ["Pre-engineered and infrastructure works", "Structures and infrastructure for larger commercial sites.", "residental.mp4"]];
-const bs=document.querySelectorAll('.list button');
-const FOLDERS=['videos/','videos/videos/',''];let fi=0,cur='';
-const pv=document.getElementById('pv'),pe=document.getElementById('perr');
-function load(f){cur=f;fi=0;pe.hidden=true;pv.src=FOLDERS[0]+f;pv.play().catch(()=>{})}
-pv.addEventListener('error',()=>{fi++;if(fi<FOLDERS.length){pv.src=FOLDERS[fi]+cur;pv.play().catch(()=>{})}else{pe.hidden=false;pe.textContent='Video nahi mili: '+cur+' (videos folder check karein)'}});
-function show(k){bs.forEach((b,j)=>b.setAttribute('aria-selected',j==k));document.getElementById('pt').textContent=S[k][0];document.getElementById('pd').textContent=S[k][1];if(pv.dataset.k!=k){pv.dataset.k=k;load(S[k][2])}}
-bs.forEach((b,k)=>b.addEventListener('click',()=>show(k)));show(0);
-</script>
+    <header class="top">
+        <div class="wrap"><b>Interio Hub</b><a href="#">Home</a></div>
+    </header>
+    <main>
+        <div class="wrap">
+            <div class="page-head">
+                <h1>Our services</h1>
+                <p class="muted">Pick a service on the left, read it on the right.</p>
+            </div>
+            <div class="tabs">
+                <div class="list" role="tablist"><button role="tab" data-i="0">Custom office furniture design and
+                        manufacturing</button><button role="tab" data-i="1">Restaurant furniture and interior
+                        work</button><button role="tab" data-i="2">Home kitchen design and installation</button><button
+                        role="tab" data-i="3">Bedroom furniture and wardrobe manufacturing</button><button role="tab"
+                        data-i="4">Interior design and space planning</button><button role="tab" data-i="5">Office
+                        interior solutions</button><button role="tab" data-i="6">Furniture repair and
+                        modification</button><button role="tab" data-i="7">Display counters and commercial
+                        racks</button><button role="tab" data-i="8">Custom furniture manufacturing</button><button
+                        role="tab" data-i="9">Civil, electrical, plumbing and mechanical works</button><button
+                        role="tab" data-i="10">Pre-engineered and infrastructure works</button></div>
+                <div class="panel"><video class="ph" id="pv" autoplay muted loop playsinline preload="metadata"
+                        aria-hidden="true"></video>
+                    <p id="perr" class="muted" hidden></p>
+                    <h2 id="pt"></h2>
+                    <p class="muted" id="pd"></p><a class="btn" href="#">Enquire</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        const S = [["Custom office furniture design and manufacturing", "Desks, workstations, storage and meeting tables built for your layout.", "commerical.mp4"], ["Restaurant furniture and interior work", "Seating, counters and fit-outs that hold up to daily service.", "commerical.mp4"], ["Home kitchen design and installation", "Cabinets, worktops and appliances planned and fitted by our team.", "kitchen.mp4"], ["Bedroom furniture and wardrobe manufacturing", "Beds, wardrobes and storage made to the size of your room.", "bedroom.mp4"], ["Interior design and space planning", "Layouts, materials and colour schemes for homes and businesses.", "hero.mp4"], ["Office interior solutions", "Partitions, ceilings, flooring and furniture for a complete workspace.", "commerical.mp4"], ["Furniture repair and modification", "Restore, resize or restyle furniture you already own.", "residental.mp4"], ["Display counters and commercial racks", "Shop counters, shelving and display units for retail.", "commerical.mp4"], ["Custom furniture manufacturing", "Any piece, in the material and finish you choose.", "hero.mp4"], ["Civil, electrical, plumbing and mechanical works", "Supporting works handled alongside your interior project.", "commerical.mp4"], ["Pre-engineered and infrastructure works", "Structures and infrastructure for larger commercial sites.", "residental.mp4"]];
+        const bs = document.querySelectorAll('.list button');
+        const FOLDERS = ['videos/', 'videos/videos/', '']; let fi = 0, cur = '';
+        const pv = document.getElementById('pv'), pe = document.getElementById('perr');
+        function load(f) { cur = f; fi = 0; pe.hidden = true; pv.src = FOLDERS[0] + f; pv.play().catch(() => { }) }
+        pv.addEventListener('error', () => { fi++; if (fi < FOLDERS.length) { pv.src = FOLDERS[fi] + cur; pv.play().catch(() => { }) } else { pe.hidden = false; pe.textContent = 'Video nahi mili: ' + cur + ' (videos folder check karein)' } });
+        function show(k) { bs.forEach((b, j) => b.setAttribute('aria-selected', j == k)); document.getElementById('pt').textContent = S[k][0]; document.getElementById('pd').textContent = S[k][1]; if (pv.dataset.k != k) { pv.dataset.k = k; load(S[k][2]) } }
+        bs.forEach((b, k) => b.addEventListener('click', () => show(k))); show(0);
+    </script>
 </body>
+
 </html>

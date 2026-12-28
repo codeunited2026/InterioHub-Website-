@@ -1,0 +1,18 @@
+INTERIO HUB — NETLIFY DEPLOYMENT
+
+1. Extract this ZIP file.
+2. In Netlify, open Add new site > Deploy manually (or drag-and-drop deploy).
+3. Drag the extracted folder named InterioHub-Netlify-Ready into the deploy area.
+4. If using Git-based deployment, set:
+   Build command: (leave blank)
+   Publish directory: .
+5. The publish directory must contain index.html at its top level.
+
+The root index.html opens the main page at:
+Rayyan Siddiqui/index.html
+
+Important:
+- The original group-member folders and assets are preserved.
+- Several common page aliases have been added to prevent broken navigation.
+- Login and signup forms currently show front-end demo messages; they do not create real accounts or authenticate users without a backend/database.
+- Contact forms need a form service or backend to deliver submissions.

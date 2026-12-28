@@ -1,0 +1,332 @@
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <style>
+            body {
+                font: 450 15px/1.2 'DM Sans', system-ui, sans-serif;
+                margin: 0;
+            }
+
+            header {
+                height: fit-content;
+                place-items: center;
+                
+                align-content: center; 
+                text-align: center;
+                width: 100% auto;
+                border-radius: 10px;
+                background-color:#c8a27a;
+            }
+            #header-heading
+            {
+                box-shadow: 2px 4px 4px  rgb(161, 126, 77);
+                padding-left: 9px;
+                padding-right: 9px;
+                padding-bottom: 7px;
+                padding-top: 7px;
+                margin-top: 15px;
+                border-top-left-radius: 10px;
+                border-bottom-left-radius: 10px ;
+                border-top-right-radius: 10px ;
+                border-bottom-right-radius: 10px ;
+                background-color:burlywood;
+                width: fit-content;
+
+            }
+            #shop-now,
+            #check-plan
+            {
+                margin: 3px;
+                padding:20px 24px;
+                cursor: pointer;
+            }
+            #shop-now a,
+            #check-plan a
+            {
+                color: inherit;
+                text-decoration: none;
+            }
+            
+            #navigation-bar {
+                height: fit-content;
+                /* display: flex; */
+                width: 100%;
+                height: 77px;
+                background-color: beige;
+            }
+            #page-wrapper
+            {
+                display: flex;
+                width: 100%;
+                height: 100%;
+            }
+            main {
+                width: 80% ;
+                height: 100%;
+                padding: 30px 40px;
+                background-color: #e8dccb;
+            }
+             html
+             {
+                scroll-behavior: smooth;
+             }
+                
+            aside 
+            {
+            position: sticky;                 
+            top: 20px;
+            width: 20%;
+            padding: 20px;
+            background-color: burlywood;
+            box-sizing: border-box;
+            }
+            .sidebar-inner {
+             position: sticky;
+            top: 20px;
+            }
+            .sidebar-inner a
+            {
+                color: inherit;
+                text-decoration: none;
+            }
+            #apply-now,#Whatsapp
+            {
+                margin: 3px;
+                padding:20px 24px;
+                cursor: pointer;
+            }
+            #apply-now a,
+            #Whatsapp a
+            {
+                color: inherit;
+                text-decoration: none;
+            }
+            footer
+            {
+                padding-top: 20px;
+                text-align: center;
+                width: 100%;
+                height: 40px;
+                background-color: rgb(56, 35, 7);
+                color: white;
+            }
+            table
+            {
+                justify-self: center;
+                justify-content: center;
+               
+                box-shadow: 2px 2px 5px black;
+                border-radius: 10px;   
+                border: 4px solid;
+            }
+            th,td
+            {
+                border-radius: 5px;
+                border: 2px double;
+                text-align: center;
+                padding: 30px;
+            }
+
+main h1 {
+    scroll-margin-top: 20px;
+}
+
+        
+
+            </style>
+    </head>
+
+    <body>
+       
+        <iframe src="nav.html" frameborder="" scrolling="no" id="navigation-bar"></iframe>
+        
+        <div id="page-wrapper">
+
+            <aside>
+    <div class="sidebar-inner">
+        <h3>Quick Links/Navigation</h3>
+        <ul>
+            <li><a href="#how-it-works">How it Works</a></li>
+            <br>
+            <li><a href="#plans">Installment Plans</a></li>
+            <br>
+            <li><a href="#credit-card">Credit Card Installments</a></li>
+            <br>
+            <li><a href="#eligibility">Who's Eligible</a></li>
+            <br>
+            <li><a href="#documents">Documents Required</a></li>
+            <br>
+            <li><a href="#why-choose">Why Choose Us</a></li>
+            <br>
+            <li><a href="#faqs">FAQs</a></li>
+            <br>
+            <li><a href="#apply">Apply Now</a></li>
+            <br>
+            <li><a href="#navigation-bar">Back to Top</a></li>
+            
+        </ul>
+    </div>
+</aside>
+
+
+    <main>
+        <header>
+            <div id="header-heading">
+                <h1>Design Your Dream Space Now. Pay Over Time</h1>
+                <h3>Design Your Dream Space Now. Pay Over Time</h3>
+            </div>
+            
+            
+            <button id="shop-now">
+                <a href="">Shop Now</a>
+            </button>
+            <button id="check-plan">
+                <a href="">Check Your Plan</a>  
+            </button>
+        </header>
+
+        
+                    <h1 id="how-it-works">How it Works (4 Steps)</h1>
+                    
+                    <ol>
+                        <li>Choose your products. Browse Interio Hub and add your favorite furniture or design package to the cart.</li>
+                        <li>Select Installment at checkout. Pick your preferred plan and duration.</li>
+                        <li>Submit your details. Fill in a short form with your CNIC and contact information.</li>
+                        <li>Get approval and delivery. Once your application is verified, we deliver and set up your order.</li>
+                    </ol>
+                    <hr>
+                    
+                    <h1 id="plans">Our Installment Plans</h1>
+                    <table>
+                        <thead>
+                            <tr>
+                                
+                                <th>Plans</th>
+                                <th>Duration</th>
+                                <th>Markup</th>
+                                <th>Down Payment</th>
+                                
+                            </tr>
+                        </thead>
+                        
+                        <tbody>
+                            <tr>
+                                <td>Starter</td>
+                                <td>3 Months</td>
+                                <td>0 %</td>
+                                <td>[ 20 % ]</td>
+                            </tr>
+                            
+                            <tr>
+                                <td>standard</td>
+                                <td>6 Months</td>
+                                <td>0 %</td>
+                                <td>[ 20 % ]</td>
+                            </tr>
+                            
+                            <tr>
+                                <td>Flexible</td>
+                                <td>12 Months</td>
+                                <td>0 %</td>
+                                <td>[ 20 % ]</td>
+                            </tr>
+                            
+                            <tr>
+                                <td>Extended</td>
+                                <td>18-24 Months</td>
+                                <td>0 %</td>
+                                <td>[ 20 % ]</td>
+                            </tr>
+                            
+                            
+                        </tbody>
+                    </table>
+                    <hr>
+                    <p>Minimum order value for installment: Rs [XX,000]</p>
+                    <hr>
+                    <h1 id="credit-card">Cradit Card Installment Section[Optional]</h1>
+                    <p>Pay in easy monthly installments using your credit card from partner banks:</p>
+                    <h2> [BANK1]       [BANK2]       [BANK3]       [BANK4]       </h2>
+                    <p>Available for 3,6,9,12 Months</p>
+                    <p>Terms are set by your Bank</p>
+<hr>
+                                <!-- IDHR CALLCULATOR LAGOUNGA BAAD MAY (LIVE CALCULATOR)  -->
+                    
+                    <h1 id="eligibility">Who's Eligible ?</h1>
+                    <ul>
+                        <li>Pakistani citizen</li>
+                        <li>Must have a valid CNIC</li>
+                        <li>Adult</li>
+                        <li>Must have a regular source of income(Business owner or self employed)</li>
+
+                    </ul>
+                    <hr>
+                    <h1 id="documents">Documents Required</h1>
+                    <ul>
+                        <li>Copy of CNIC [Front and Back]</li>
+                        <li>Last salary Slip or 3-months back statement </li>
+                        <li>Recent Utility bill[Proof of Address]</li>
+                        <li>Employment latter or Business Proof</li>
+                    </ul>
+                    <hr>
+                    <h1 id="why-choose">Why Choose Installment with Interio Hub</h1>
+                    <ul>
+                        <li>Quick approval: Response within 24 Hours</li>
+                        <li>No hidden charges: You'll see the full amount upfront</li>
+                        <li>Free design with every installment order</li>
+                        <li>Free delivery Within city</li>
+                        <li>Flexible duration that fits your budget</li>
+                    </ul>
+                    <hr>
+                    <h1 id="faqs">FAQs</h1>
+                    <p>
+                        <b>Can I pay the full remaining amount early?</b>
+                        <br>
+                        Yes. You can settle your balance anytime. [Early settlement charges, if any.]
+    <br>
+        <b>What happens if I miss an installment?</b>
+    <br>
+    A late fee of Rs. [XXX] may apply. Contact us if you expect a delay and we'll help.
+    <br>
+        <b>Can I use installments on custom interior design packages?</b>
+    <br>
+    Yes, on [selected packages]. Contact our team for details.
+    <br>
+        <b>How do I pay each month?</b>
+    <br>
+    Via [bank transfer / JazzCash / Easypaisa / cash collection].
+    <br>
+        <b>Is a guarantor required?</b>
+    <br>
+    [Yes/No. For orders above Rs. XX,000.] 
+    <br>
+        <b>Can I cancel after approval?</b>
+    <br>
+    [Your cancellation policy.]
+<hr>
+    </p>
+    <h1 id="apply">Final Call to Action</h1>
+    <h2>Ready to transform ypur space?</h2>
+    <p>Start your order or talk us directly:</p>
+    <button id="apply-now">
+        <a href="">Apply Now</a>
+    </button>
+    <button id="Whatsapp">
+        
+        <a href=""><i class="fa-brands fa-whatsapp"></i></i></a>
+    </button>
+    <h4>Call:03XXXX-XXXXX</h4>
+                </main>
+                
+            </div>
+            <footer>
+                Installment approval is subject to verification. Terms and conditions apply.
+            </footer>
+        </body>
+        
+        </html>
